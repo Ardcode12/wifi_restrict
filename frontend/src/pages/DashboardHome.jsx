@@ -208,7 +208,7 @@ const DashboardHome = () => {
                                     <td colSpan="4" className="px-6 py-12 text-center text-slate-400 dark:text-slate-500">
                                         <Globe className="mx-auto mb-3 text-slate-300 dark:text-slate-600" size={32} />
                                         <p className="font-medium">No activity logs yet</p>
-                                        <p className="text-xs mt-1">Set your browser proxy to localhost:3128 and browse to see logs.</p>
+                                        <p className="text-xs mt-1">Set your browser proxy to this server's IP on port 3128 and browse to see logs.</p>
                                     </td>
                                 </tr>
                             )}

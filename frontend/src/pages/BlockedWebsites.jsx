@@ -84,7 +84,7 @@ const BlockedWebsites = () => {
                 <AlertCircle size={18} className="text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                 <div>
                     <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">How blocking works</p>
-                    <p className="text-xs text-amber-700 dark:text-amber-400 mt-0.5">Blocked domains apply only to <strong>Normal</strong> users. Admin and Pro users always have full access. In production, these will sync with Squid Proxy configuration.</p>
+                    <p className="text-xs text-amber-700 dark:text-amber-400 mt-0.5">Blocked domains apply only to <strong>Normal</strong> users. Admin and Pro users always have full access. Changes take effect immediately — the proxy fetches the live blocklist automatically.</p>
                 </div>
             </div>
 

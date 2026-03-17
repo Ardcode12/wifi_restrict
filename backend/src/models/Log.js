@@ -40,8 +40,8 @@ const logSchema = new mongoose.Schema({
     },
     source: {
         type: String,
-        enum: ['squid', 'manual'],
-        default: 'squid'
+        enum: ['squid', 'manual', 'proxy'],
+        default: 'proxy'
     }
 }, { timestamps: true });
 

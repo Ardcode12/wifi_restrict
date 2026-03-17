@@ -187,8 +187,8 @@ const ActiveSessions = () => {
                                     <MonitorSmartphone className="mx-auto mb-3 text-slate-300 dark:text-slate-600" size={40} />
                                     <p className="font-semibold text-slate-600 dark:text-slate-300">No active sessions</p>
                                     <p className="text-xs mt-1 max-w-sm mx-auto">
-                                        Sessions appear when users browse through the Squid proxy.
-                                        Make sure Squid is running and browser proxy is set to localhost:3128
+                                        Sessions appear when users browse through the proxy.
+                                        Make sure the proxy is running (<code>node proxy.js</code>) and the browser proxy is set to this server's IP on port 3128.
                                     </p>
                                 </td>
                             </tr>

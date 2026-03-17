@@ -1,5 +1,15 @@
 const BlockedWebsite = require('../models/BlockedWebsite');
-const { syncBlockedSites } = require('../services/squidConfigSync');
+
+// Squid sync is optional — only used when running legacy Squid proxy on Linux
+// The Node.js proxy (proxy.js) gets the blocklist via /api/proxy/blocklist instead
+let syncBlockedSites = null;
+if (process.env.SQUID_ENABLED === 'true') {
+    try {
+        syncBlockedSites = require('../services/squidConfigSync').syncBlockedSites;
+    } catch (e) {
+        console.warn('[BlockedWebsite] Squid sync not available:', e.message);
+    }
+}
 
 // @desc    Get all blocked websites
 // @route   GET /api/blocked-websites
@@ -37,9 +47,11 @@ const addBlockedWebsite = async (req, res) => {
             addedBy: req.user._id
         });
 
-        // Sync to Squid blocklist file
-        const syncResult = await syncBlockedSites();
-        console.log(`[BlockedWebsite] Added ${cleanDomain}, sync result:`, syncResult);
+        // Sync to Squid blocklist file (only if Squid is enabled)
+        if (syncBlockedSites) {
+            const syncResult = await syncBlockedSites();
+            console.log(`[BlockedWebsite] Added ${cleanDomain}, sync result:`, syncResult);
+        }
 
         res.status(201).json(website);
     } catch (error) {
@@ -58,9 +70,11 @@ const removeBlockedWebsite = async (req, res) => {
             const domain = website.domain;
             await BlockedWebsite.deleteOne({ _id: website._id });
 
-            // Sync to Squid blocklist file
-            const syncResult = await syncBlockedSites();
-            console.log(`[BlockedWebsite] Removed ${domain}, sync result:`, syncResult);
+            // Sync to Squid blocklist file (only if Squid is enabled)
+            if (syncBlockedSites) {
+                const syncResult = await syncBlockedSites();
+                console.log(`[BlockedWebsite] Removed ${domain}, sync result:`, syncResult);
+            }
 
             res.json({ message: 'Blocked website removed' });
         } else {

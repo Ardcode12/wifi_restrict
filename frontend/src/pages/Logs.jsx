@@ -180,7 +180,7 @@ const Logs = () => {
                                         <p className="text-xs mt-1">
                                             {mainOnly
                                                 ? 'No main website visits recorded. Try toggling "All Requests" to see background traffic.'
-                                                : 'Logs appear when users browse through the Squid proxy (localhost:3128)'}
+                                                : 'Logs appear when users browse through the proxy. Set browser proxy to this server\'s IP on port 3128.'}
                                         </p>
                                     </td>
                                 </tr>
